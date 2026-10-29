@@ -522,6 +522,155 @@ body::before {
 	to { opacity: 1; transform: translateZ(0); }
 }
 
+/* Navbar stickman-animaties (alleen zichtbaar in de navbar, gestart via app.js) */
+.nb-anim {
+	position: absolute;
+	inset: 0;
+	width: 100%;
+	height: 100%;
+	opacity: 0;
+	pointer-events: none;
+	fill: none;
+	stroke: #fff;
+	stroke-width: 1.5;
+	stroke-linecap: round;
+	stroke-linejoin: round;
+}
+.nb-anim .leg, .nb-anim .arm { transform-box: fill-box; transform-origin: top center; }
+.nb-anim .shelf, .nb-anim .book, .nb-anim .card-frame, .nb-anim .photo, .nb-anim .phone, .nb-anim .easel { stroke: #ff2020; stroke-width: 1; filter: drop-shadow(0 0 3px rgba(255, 0, 0, .8)); }
+.nb-anim .book { fill: rgba(255, 32, 32, .45); }
+
+/* Projects */
+.projects-anim .reader { transform: translateX(20px); }
+.projects-anim .reach { opacity: 0; }
+.face.playing-projects .title { animation: nb-projects-title 4.2s linear both; }
+.face.playing-projects .projects-anim { animation: nb-projects-scene 4.2s linear both; }
+.face.playing-projects .reader { animation: nb-projects-walk 4.2s linear both; }
+.face.playing-projects .reach { animation: nb-projects-reach 4.2s linear both; }
+.face.playing-projects .book { animation: nb-projects-book 4.2s linear both; }
+.face.playing-projects .leg-a { animation: nb-step-a .39s linear .34s 4 both; }
+.face.playing-projects .leg-b, .face.playing-projects .arm-a { animation: nb-step-b .39s linear .34s 4 both; }
+@keyframes nb-projects-title { 0% { opacity: 1; } 8%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nb-projects-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nb-projects-walk { 0%, 8% { transform: translateX(20px); } 45%, 100% { transform: translateX(96px); } }
+@keyframes nb-projects-reach {
+	0%, 45% { opacity: 0; transform: rotate(0deg); }
+	46% { opacity: 1; transform: rotate(0deg); }
+	54% { opacity: 1; transform: rotate(-90deg); }
+	66% { opacity: 1; transform: rotate(-90deg); }
+	76%, 100% { opacity: 1; transform: rotate(-40deg); }
+}
+@keyframes nb-projects-book {
+	0%, 54% { transform: translate(0, 0) rotate(0deg); }
+	66% { transform: translate(-9px, -2px) rotate(-6deg); }
+	76%, 100% { transform: translate(-9px, 4px) rotate(0deg); }
+}
+@keyframes nb-step-a { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(28deg); } 75% { transform: rotate(-28deg); } }
+@keyframes nb-step-b { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-28deg); } 75% { transform: rotate(28deg); } }
+
+/* About */
+.about-anim .text-line { stroke: rgba(255, 255, 255, .85); stroke-width: 2; transform-box: fill-box; transform-origin: left center; transform: scaleX(0); }
+.about-anim .id-figure { transform: translateY(34px); }
+.about-anim .l1 { stroke: #ff2020; }
+.face.playing-about .title { animation: nb-about-title 4.2s linear both; }
+.face.playing-about .about-anim { animation: nb-about-scene 4.2s linear both; }
+.face.playing-about .l1 { animation: nb-about-line .4s ease-out .6s both; }
+.face.playing-about .l2 { animation: nb-about-line .4s ease-out 1.1s both; }
+.face.playing-about .l3 { animation: nb-about-line .4s ease-out 1.6s both; }
+.face.playing-about .l4 { animation: nb-about-line .4s ease-out 2.1s both; }
+.face.playing-about .id-figure { animation: nb-about-figure .7s cubic-bezier(.2, .8, .2, 1) 2.3s both; }
+@keyframes nb-about-line { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes nb-about-figure { from { transform: translateY(34px); } to { transform: translateY(0); } }
+@keyframes nb-about-title { 0% { opacity: 1; } 8%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nb-about-scene { 0% { opacity: 0; } 10%, 88% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Contact */
+.contact-anim .phone-body { transform-box: fill-box; transform-origin: center; }
+.contact-anim .handset { stroke-width: 3; transform-box: fill-box; transform-origin: center; }
+.contact-anim .ring, .contact-anim .wave { opacity: 0; }
+.contact-anim .wave { stroke: #ff2020; stroke-width: 1; }
+.contact-anim .caller { transform: translateX(20px); }
+.contact-anim .phone-arm { opacity: 0; }
+.face.playing-contact .title { animation: nb-contact-title 4.2s linear both; }
+.face.playing-contact .contact-anim { animation: nb-contact-scene 4.2s linear both; }
+.face.playing-contact .caller { animation: nb-contact-walk 4.2s linear both; }
+.face.playing-contact .phone-body { animation: nb-contact-shake .3s linear .3s 5 both; }
+.face.playing-contact .ring { animation: nb-contact-ring .5s linear .3s 3 both; }
+.face.playing-contact .r2 { animation-delay: .5s; }
+.face.playing-contact .handset { animation: nb-contact-handset 4.2s cubic-bezier(.4, 0, .2, 1) both; }
+.face.playing-contact .phone-arm { animation: nb-contact-pickup 4.2s linear both; }
+.face.playing-contact .w1 { animation: nb-contact-wave .65s linear 2.7s 2 both; }
+.face.playing-contact .w2 { animation: nb-contact-wave .6s linear 2.95s 2 both; }
+.face.playing-contact .leg-a { animation: nb-step-a .39s linear .34s 4 both; }
+.face.playing-contact .leg-b, .face.playing-contact .arm-a { animation: nb-step-b .39s linear .34s 4 both; }
+@keyframes nb-contact-title { 0% { opacity: 1; } 8%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nb-contact-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nb-contact-walk { 0%, 8% { transform: translateX(20px); } 45%, 100% { transform: translateX(76px); } }
+@keyframes nb-contact-shake {
+	0%, 100% { transform: translateX(0); }
+	25% { transform: translateX(-1px) rotate(-3deg); }
+	75% { transform: translateX(1px) rotate(3deg); }
+}
+@keyframes nb-contact-ring { 0% { opacity: 0; } 50% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nb-contact-handset {
+	0%, 50% { transform: translate(0, 0) rotate(0deg); }
+	62%, 100% { transform: translate(-27px, -5.5px) rotate(90deg); }
+}
+@keyframes nb-contact-pickup { 0%, 55% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@keyframes nb-contact-wave { 0% { opacity: 0; } 40% { opacity: 1; } 100% { opacity: 0; } }
+
+/* Design */
+.design-anim .stroke { stroke: #ff2020; stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.design-anim .s3 { stroke: #fff; stroke-width: 1.5; }
+.design-anim .brush { stroke: #ff2020; stroke-width: 3; }
+.design-anim .painter { transform: translateX(20px); }
+.design-anim .paint-arm { opacity: 0; }
+.face.playing-design .title { animation: nb-design-title 4.2s linear both; }
+.face.playing-design .design-anim { animation: nb-design-scene 4.2s linear both; }
+.face.playing-design .painter { animation: nb-design-walk 4.2s linear both; }
+.face.playing-design .paint-arm { animation: nb-design-arm 4.2s linear both; }
+.face.playing-design .paint-wobble { animation: nb-design-wobble .25s ease-in-out 2.1s 6 alternate both; }
+.face.playing-design .s1 { animation: nb-design-draw .6s ease-in-out 2.2s both; }
+.face.playing-design .s2 { animation: nb-design-draw .5s ease-in-out 2.8s both; }
+.face.playing-design .s3 { animation: nb-design-draw .4s ease-in-out 3.3s both; }
+.face.playing-design .leg-a { animation: nb-step-a .39s linear .34s 4 both; }
+.face.playing-design .leg-b, .face.playing-design .arm-a { animation: nb-step-b .39s linear .34s 4 both; }
+@keyframes nb-design-title { 0% { opacity: 1; } 8%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nb-design-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nb-design-walk { 0%, 8% { transform: translateX(20px); } 45%, 100% { transform: translateX(82px); } }
+@keyframes nb-design-arm { 0%, 46% { opacity: 0; } 50%, 100% { opacity: 1; } }
+@keyframes nb-design-wobble { from { transform: translateY(-2px); } to { transform: translateY(3px); } }
+@keyframes nb-design-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+/* Game */
+.nb-anim .cabinet { stroke: #ff2020; stroke-width: 1; filter: drop-shadow(0 0 3px rgba(255, 0, 0, .8)); }
+.game-anim .stick { stroke: #ff2020; stroke-width: 1.5; transform-box: fill-box; transform-origin: bottom center; }
+.game-anim .stick-ball { fill: #ff2020; stroke: none; }
+.game-anim .button-a { fill: rgba(255, 32, 32, .6); }
+.game-anim .game-screen { stroke: none; fill: #fff; opacity: 0; }
+.game-anim .player { transform: translateX(20px); }
+.game-anim .game-arm { opacity: 0; }
+.face.playing-game .title { animation: nb-game-title 4.2s linear both; }
+.face.playing-game .game-anim { animation: nb-game-scene 4.2s linear both; }
+.face.playing-game .player { animation: nb-game-walk 4.2s linear both; }
+.face.playing-game .game-arm { animation: nb-game-arm 4.2s linear both; }
+.face.playing-game .game-screen { animation: nb-game-screen 4.2s linear both; }
+.face.playing-game .stick { animation: nb-game-stick .3s ease-in-out 1.9s 7 alternate both; }
+.face.playing-game .stick-ball { animation: nb-game-stickball .3s ease-in-out 1.9s 7 alternate both; }
+.face.playing-game .ball { animation: nb-game-ball .45s linear 1.9s 5 alternate both; }
+.face.playing-game .paddle { animation: nb-game-paddle .6s ease-in-out 1.9s 4 alternate both; }
+.face.playing-game .leg-a { animation: nb-step-a .39s linear .34s 4 both; }
+.face.playing-game .leg-b, .face.playing-game .arm-a { animation: nb-step-b .39s linear .34s 4 both; }
+@keyframes nb-game-title { 0% { opacity: 1; } 8%, 90% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes nb-game-scene { 0% { opacity: 0; } 8%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes nb-game-walk { 0%, 8% { transform: translateX(20px); } 40%, 100% { transform: translateX(86px); } }
+@keyframes nb-game-arm { 0%, 42% { opacity: 0; } 46%, 100% { opacity: 1; } }
+@keyframes nb-game-screen { 0%, 40% { opacity: 0; } 45%, 100% { opacity: 1; } }
+@keyframes nb-game-stick { from { transform: rotate(-22deg); } to { transform: rotate(22deg); } }
+@keyframes nb-game-stickball { from { transform: translateX(-2px); } to { transform: translateX(2px); } }
+@keyframes nb-game-ball { from { transform: translate(-6px, 0); } to { transform: translate(10px, 6px); } }
+@keyframes nb-game-paddle { from { transform: translateY(-8px); } to { transform: translateY(0); } }
+
 body.section-open .content-section.active { opacity: 1; visibility: visible; transform: translate(-50%, -50%); }
 body.section-open .content-section:not(.active) { opacity: 0; visibility: hidden; transition: none; }
 body:not(.section-open) .content-section { opacity: 0; visibility: hidden; transition: none; }
@@ -567,7 +716,6 @@ body.section-open .glow { opacity: .55; }
 	.contact-form-row { grid-template-columns: 1fr; }
 	.about-layout { grid-template-columns: 1fr; gap: 2.5rem; }
 	.about-portrait { width: min(190px, 60vw); height: auto; aspect-ratio: 5 / 6; margin: 0 auto; align-self: center; }
-	.about-music-line { display: none; }
 	.content-section h1 { margin: 24px 0 18px; }
 	.about-skills { display: flex; justify-content: center; gap: .7rem .75rem; margin-top: 1.5rem; padding-top: 1.35rem; }
 	.skill-badge { width: 32px; height: 32px; cursor: pointer; }
@@ -627,9 +775,7 @@ body.section-open .glow { opacity: .55; }
 		height: 2.35rem;
 		z-index: 25;
 	}
-	.vinyl-button,
-	.mobile-menu button[data-mobile-section="mixes"],
-	#mixes-section.content-section { display: none; }
+	.vinyl-button { display: none; }
 	.vinyl-button .vinyl-tooltip {
 		top: auto;
 		bottom: calc(100% + 8px);
@@ -769,4 +915,15 @@ body.section-open .glow { opacity: .55; }
 		opacity: 1;
 		transform: translateX(0);
 	}
+}
+
+@media (max-width: 600px) and (max-height: 480px) {
+	.mobile-menu {
+		justify-content: flex-start;
+		gap: .3rem;
+		overflow-y: auto;
+		padding: 3.25rem 1.5rem .75rem;
+	}
+
+	.mobile-menu button { min-height: 40px; }
 }

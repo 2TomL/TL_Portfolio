@@ -53,22 +53,144 @@
 			<button class="face right" type="button" data-id="about">
 				<span class="number">01</span>
 				<span class="title">ABOUT</span>
+				<svg class="nb-anim about-anim" viewBox="0 0 150 64" aria-hidden="true">
+					<defs>
+						<clipPath id="photo-clip"><rect x="41" y="16" width="24" height="32" rx="2"/></clipPath>
+					</defs>
+					<g class="card">
+						<rect class="card-frame" x="35" y="8" width="80" height="48" rx="4"/>
+						<rect class="photo" x="41" y="16" width="24" height="32" rx="2"/>
+					</g>
+					<g clip-path="url(#photo-clip)">
+						<g class="id-figure">
+							<circle cx="53" cy="28" r="5"/>
+							<line x1="53" y1="33" x2="53" y2="42"/>
+							<line x1="46" y1="37" x2="60" y2="37"/>
+						</g>
+					</g>
+					<line class="text-line l1" x1="71" y1="21" x2="107" y2="21"/>
+					<line class="text-line l2" x1="71" y1="30" x2="109" y2="30"/>
+					<line class="text-line l3" x1="71" y1="38" x2="100" y2="38"/>
+					<line class="text-line l4" x1="71" y1="46" x2="105" y2="46"/>
+				</svg>
 			</button>
 			<button class="face back" type="button" data-id="projects">
 				<span class="number">02</span>
 				<span class="title">PROJECTS</span>
+				<svg class="nb-anim projects-anim" viewBox="0 0 150 64" aria-hidden="true">
+					<g class="shelf">
+						<rect x="108" y="10" width="34" height="42"/>
+						<line x1="108" y1="24" x2="142" y2="24"/>
+						<line x1="108" y1="38" x2="142" y2="38"/>
+						<rect x="112" y="13" width="4" height="11"/>
+						<rect x="118" y="15" width="4" height="9"/>
+						<rect x="124" y="12" width="5" height="12"/>
+						<rect x="131" y="14" width="4" height="10"/>
+						<rect x="112" y="41" width="5" height="11"/>
+						<rect x="119" y="43" width="4" height="9"/>
+						<rect x="126" y="40" width="5" height="12"/>
+						<rect x="133" y="42" width="4" height="10"/>
+						<rect x="124" y="29" width="4" height="9"/>
+						<rect x="130" y="27" width="5" height="11"/>
+						<rect x="137" y="29" width="3" height="9"/>
+					</g>
+					<rect class="book" x="114" y="27" width="6" height="11"/>
+					<g class="reader">
+						<circle cx="0" cy="26" r="4"/>
+						<line x1="0" y1="30" x2="0" y2="41"/>
+						<line class="arm arm-a" x1="0" y1="33" x2="0" y2="41"/>
+						<line class="arm reach" x1="0" y1="33" x2="0" y2="44"/>
+						<line class="leg leg-a" x1="0" y1="41" x2="0" y2="52"/>
+						<line class="leg leg-b" x1="0" y1="41" x2="0" y2="52"/>
+					</g>
+				</svg>
 			</button>
 			<button class="face left" type="button" data-id="design">
 				<span class="number">03</span>
 				<span class="title">DESIGN</span>
+				<svg class="nb-anim design-anim" viewBox="0 0 150 64" aria-hidden="true">
+					<g class="easel">
+						<line x1="104" y1="38" x2="98" y2="54"/>
+						<line x1="134" y1="38" x2="140" y2="54"/>
+						<line x1="119" y1="38" x2="119" y2="54"/>
+						<line x1="100" y1="38" x2="138" y2="38"/>
+						<rect x="104" y="10" width="30" height="26"/>
+					</g>
+					<circle class="stroke s2" pathLength="1" cx="126" cy="19" r="4"/>
+					<path class="stroke s1" pathLength="1" d="M107 33 Q114 22 121 29 T132 27"/>
+					<path class="stroke s3" pathLength="1" d="M108 18 Q112 14 116 18"/>
+					<g class="painter">
+						<circle cx="0" cy="26" r="4"/>
+						<line x1="0" y1="30" x2="0" y2="41"/>
+						<line class="arm arm-a" x1="0" y1="33" x2="0" y2="41"/>
+						<g class="paint-arm">
+							<g class="paint-wobble">
+								<polyline points="0,33 12,31 19,27"/>
+								<line class="brush" x1="19" y1="27" x2="23" y2="24"/>
+							</g>
+						</g>
+						<line class="leg leg-a" x1="0" y1="41" x2="0" y2="52"/>
+						<line class="leg leg-b" x1="0" y1="41" x2="0" y2="52"/>
+					</g>
+				</svg>
 			</button>
 			<button class="face top" type="button" data-id="game">
 				<span class="number">04</span>
 				<span class="title">GAME</span>
+				<svg class="nb-anim game-anim" viewBox="0 0 150 64" aria-hidden="true">
+					<g class="cabinet">
+						<path d="M100 52 L100 14 L106 8 L130 8 L136 14 L136 52 Z"/>
+						<rect x="106" y="13" width="24" height="16"/>
+						<line x1="102" y1="36" x2="134" y2="36"/>
+						<circle class="button-a" cx="124" cy="32" r="1.5"/>
+					</g>
+					<g class="game-screen">
+						<rect class="paddle" x="108" y="24" width="2" height="2"/>
+						<circle class="ball" cx="116" cy="20" r="1.6"/>
+						<rect class="invader" x="122" y="16" width="5" height="3"/>
+					</g>
+					<line class="stick" x1="106" y1="36" x2="106" y2="31"/>
+					<circle class="stick-ball" cx="106" cy="30" r="2"/>
+					<g class="player">
+						<circle cx="0" cy="26" r="4"/>
+						<line x1="0" y1="30" x2="0" y2="41"/>
+						<line class="arm arm-a" x1="0" y1="33" x2="0" y2="41"/>
+						<polyline class="game-arm" points="0,33 10,35 19,32"/>
+						<line class="leg leg-a" x1="0" y1="41" x2="0" y2="52"/>
+						<line class="leg leg-b" x1="0" y1="41" x2="0" y2="52"/>
+					</g>
+				</svg>
 			</button>
 			<button class="face bottom" type="button" data-id="contact">
 				<span class="number">05</span>
 				<span class="title">CONTACT</span>
+				<svg class="nb-anim contact-anim" viewBox="0 0 150 64" aria-hidden="true">
+					<g class="phone">
+						<line class="table" x1="92" y1="44" x2="128" y2="44"/>
+						<line class="table" x1="96" y1="44" x2="96" y2="52"/>
+						<line class="table" x1="124" y1="44" x2="124" y2="52"/>
+						<g class="phone-body">
+							<path d="M96 44 L100 34 L116 34 L120 44 Z"/>
+							<circle cx="108" cy="40" r="3"/>
+							<circle cx="108" cy="40" r=".6"/>
+							<line x1="101" y1="34" x2="101" y2="31"/>
+							<line x1="115" y1="34" x2="115" y2="31"/>
+							<path class="ring r1" d="M104 26 Q108 23 112 26"/>
+							<path class="ring r2" d="M102 22 Q108 17 114 22"/>
+						</g>
+						<path class="handset" d="M100 33 L100 30 L116 30 L116 33"/>
+					</g>
+					<g class="caller">
+						<circle cx="0" cy="26" r="4"/>
+						<line x1="0" y1="30" x2="0" y2="41"/>
+						<line class="arm arm-a" x1="0" y1="33" x2="0" y2="41"/>
+						<polyline class="phone-arm" points="0,33 5,34 5,28"/>
+						<path class="wave w1" d="M9 23 Q11 26 9 29"/>
+						<path class="wave w2" d="M12 21 Q15 26 12 31"/>
+						<line class="leg leg-a" x1="0" y1="41" x2="0" y2="52"/>
+						<line class="leg leg-b" x1="0" y1="41" x2="0" y2="52"/>
+					</g>
+				</svg>
 			</button>
 		</div>
 	</main>
@@ -214,7 +336,7 @@
 				<input type="email" name="email" placeholder="Your Email *" required>
 			</div>
 			<div class="contact-form-row contact-form-row--stacked">
-				<input type="text" name="subject" placeholder="Subject" required>
+				<input type="text" name="subject" placeholder="Subject *" required>
 				<textarea name="message" cols="30" rows="6" placeholder="Your Message..." required></textarea>
 			</div>
 			<div class="contact-form-actions">

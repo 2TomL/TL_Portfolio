@@ -27,6 +27,8 @@ let startY = 0;
 let startRotationX = rotationX;
 let startRotationY = rotationY;
 let activeSection = null;
+let navAnimationTimer = null;
+let syncAboutPortraitAnimation = () => {};
 const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
 const vinylButton = document.querySelector("#vinyl-button");
@@ -62,9 +64,11 @@ if (aboutCanvas) {
 	const aboutImage = new Image();
 	const aboutPointer = { x: 0, y: 0, active: false };
 	let aboutStarted = false;
+	let aboutAnimationFrame = null;
 
 	function drawAboutPortrait(time = 0) {
-		if (!aboutImage.complete || !aboutImage.naturalWidth) return;
+		aboutAnimationFrame = null;
+		if (!aboutImage.complete || !aboutImage.naturalWidth || activeSection !== "about") return;
 		const width = aboutCanvas.width;
 		const height = aboutCanvas.height;
 		const cell = 5;
@@ -83,7 +87,7 @@ if (aboutCanvas) {
 		}
 		aboutContext.fillStyle = "#080808";
 		aboutContext.fillRect(0, 0, width, height);
-		aboutContext.filter = "saturate(1.15) contrast(1.02)";
+		aboutContext.filter = "brightness(1.2) saturate(1.6) contrast(1.02)";
 		aboutContext.drawImage(aboutImage, sourceX, sourceY, sourceWidth, sourceHeight, 0, 0, width, height);
 		const pixels = aboutContext.getImageData(0, 0, width, height).data;
 		aboutContext.clearRect(0, 0, width, height);
@@ -91,9 +95,15 @@ if (aboutCanvas) {
 		for (let y = 0; y < height; y += cell) {
 			for (let x = 0; x < width; x += cell) {
 				const pixelIndex = (y * width + x) * 4;
-				const red = pixels[pixelIndex];
-				const green = pixels[pixelIndex + 1];
-				const blue = pixels[pixelIndex + 2];
+				const faceDistance = Math.hypot((x / width - .55) / .34, (y / height - .47) / .36);
+				const faceLight = Math.max(0, 1 - faceDistance) * .8;
+				const brightenFace = (value) => {
+					const lifted = 255 * Math.pow(value / 255, .58);
+					return value + (lifted - value) * faceLight;
+				};
+				const red = brightenFace(pixels[pixelIndex]);
+				const green = brightenFace(pixels[pixelIndex + 1]);
+				const blue = brightenFace(pixels[pixelIndex + 2]);
 				const brightness = (red * .299 + green * .587 + blue * .114) / 255;
 				const distanceX = x / width - aboutPointer.x;
 				const distanceY = y / height - aboutPointer.y;
@@ -103,12 +113,21 @@ if (aboutCanvas) {
 				const size = Math.max(.7, (1 - brightness) * 4 + pulse + depth);
 				const offsetX = Math.sin(time * .0007 + y * .02) * (.35 + depth * .35);
 				const offsetY = Math.cos(time * .0008 + x * .015) * (.35 + depth * .35);
-				aboutContext.fillStyle = `rgba(${red}, ${green}, ${blue}, ${.45 + (1 - brightness) * .5})`;
+				aboutContext.fillStyle = `rgba(${red}, ${green}, ${blue}, ${.78 + (1 - brightness) * .18})`;
 				aboutContext.fillRect(x + offsetX, y + offsetY, size, size);
 			}
 		}
-		window.requestAnimationFrame(drawAboutPortrait);
+		aboutAnimationFrame = window.requestAnimationFrame(drawAboutPortrait);
 	}
+
+	syncAboutPortraitAnimation = () => {
+		if (activeSection === "about" && aboutStarted && aboutAnimationFrame === null) {
+			aboutAnimationFrame = window.requestAnimationFrame(drawAboutPortrait);
+		} else if (activeSection !== "about" && aboutAnimationFrame !== null) {
+			window.cancelAnimationFrame(aboutAnimationFrame);
+			aboutAnimationFrame = null;
+		}
+	};
 
 	function updateAboutPointer(event) {
 		const bounds = aboutCanvas.getBoundingClientRect();
@@ -121,10 +140,8 @@ if (aboutCanvas) {
 	aboutCanvas.addEventListener("pointerenter", updateAboutPointer);
 	aboutCanvas.addEventListener("pointerleave", () => { aboutPointer.active = false; });
 	aboutImage.addEventListener("load", () => {
-		if (!aboutStarted) {
-			aboutStarted = true;
-			drawAboutPortrait();
-		}
+		aboutStarted = true;
+		syncAboutPortraitAnimation();
 	});
 	aboutImage.src = "assets/about-other.png";
 }
@@ -230,6 +247,8 @@ mobileMenu.querySelectorAll("[data-mobile-section]").forEach((link) => {
 
 function openSection(sectionId) {
 	activeSection = sectionId;
+	syncAboutPortraitAnimation();
+	window.clearTimeout(navAnimationTimer);
 	const scene = document.querySelector(".scene");
 	const navbarAlreadyOpen = document.body.classList.contains("section-open");
 	scene.classList.add("nav-open");
@@ -253,13 +272,38 @@ function openSection(sectionId) {
 		link.classList.toggle("active", link.dataset.mobileSection === sectionId);
 	});
 	if (sectionId === "mixes") ensureMixesPlayer();
-	if (!navbarAlreadyOpen) {
-		window.setTimeout(() => scene.classList.remove("nav-entering"), 1500);
+	if (scene.classList.contains("nav-entering")) {
+		navAnimationTimer = window.setTimeout(() => {
+			navAnimationTimer = null;
+			scene.classList.remove("nav-entering");
+			if (activeSection === sectionId) playFaceAnimation(sectionId);
+		}, 1500);
+	} else {
+		playFaceAnimation(sectionId);
 	}
+}
+
+const faceAnimations = ["about", "projects", "design", "game", "contact"];
+
+function playFaceAnimation(sectionId) {
+	document.querySelectorAll(".face").forEach((face) => {
+		faceAnimations.forEach((id) => face.classList.remove(`playing-${id}`));
+	});
+	if (!faceAnimations.includes(sectionId)) return;
+	const face = document.querySelector(`.face[data-id="${sectionId}"]`);
+	if (!face) return;
+	const scene = face.querySelector(".nb-anim");
+	if (!scene) return;
+	const playingClass = `playing-${sectionId}`;
+	void face.offsetWidth;
+	face.classList.add(playingClass);
 }
 
 function closeSections() {
 	activeSection = null;
+	syncAboutPortraitAnimation();
+	window.clearTimeout(navAnimationTimer);
+	navAnimationTimer = null;
 	document.body.classList.remove("section-open");
 	document.querySelector(".scene").classList.remove("nav-open", "nav-entering");
 	document.querySelectorAll(".content-section").forEach((section) => {
@@ -268,7 +312,10 @@ function closeSections() {
 		section.style.opacity = "";
 		section.style.visibility = "";
 	});
-	document.querySelectorAll(".face").forEach((face) => face.classList.remove("active"));
+	document.querySelectorAll(".face").forEach((face) => {
+		face.classList.remove("active");
+		faceAnimations.forEach((id) => face.classList.remove(`playing-${id}`));
+	});
 	mobileMenu.querySelectorAll("[data-mobile-section]").forEach((link) => link.classList.remove("active"));
 	rotationX = -18;
 	rotationY = -35;
@@ -382,7 +429,12 @@ if (snakeCanvas) {
 
 	window.addEventListener("keydown", (event) => {
 		const directions = { ArrowUp: { x: 0, y: -1 }, ArrowRight: { x: 1, y: 0 }, ArrowDown: { x: 0, y: 1 }, ArrowLeft: { x: -1, y: 0 } };
-		if (directions[event.key]) {
+		const target = event.target;
+		if (
+			directions[event.key]
+			&& document.querySelector("#game-section").classList.contains("active")
+			&& !(target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']"))
+		) {
 			event.preventDefault();
 			setDirection(directions[event.key]);
 		}
