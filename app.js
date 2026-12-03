@@ -507,8 +507,23 @@ if (projectFrame) {
 	function showProject(index) {
 		projectIndex = (index + projects.length) % projects.length;
 		const project = projects[projectIndex];
-		projectFrame.style.backgroundImage = `url("${project.image}")`;
-		projectFrame.style.backgroundSize = project.backgroundSize || "";
+		const nextImageIndex = 1 - activeProjectImageIndex;
+		const nextImage = projectFrameImages[nextImageIndex];
+		const request = ++projectImageRequest;
+		nextImage.classList.remove("is-visible");
+		nextImage.classList.toggle("project-frame__image--contained", Boolean(project.backgroundSize));
+		nextImage.src = encodeURI(project.image);
+		nextImage.decode().then(() => {
+			if (request !== projectImageRequest) return;
+			window.requestAnimationFrame(() => {
+				if (request !== projectImageRequest) return;
+				projectFrameImages[activeProjectImageIndex].classList.remove("is-visible");
+				nextImage.classList.add("is-visible");
+				activeProjectImageIndex = nextImageIndex;
+			});
+		}).catch((error) => {
+			if (request === projectImageRequest) console.error(`Could not load project image: ${project.image}`, error);
+		});
 		projectName.textContent = project.name;
 		projectDescription.textContent = project.description;
 		projectCount.textContent = `${String(projectIndex + 1).padStart(2, "0")} / ${String(projects.length).padStart(2, "0")}`;
