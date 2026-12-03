@@ -468,6 +468,7 @@ if (snakeCanvas) {
 
 const projectFrame = document.querySelector("#project-frame");
 if (projectFrame) {
+	const projectFrameImages = projectFrame.querySelectorAll(".project-frame__image");
 	const projects = [
 		{ name: "DE STROOPERIJ", description: "Event website for cultural events and subscriptions.", image: "assets/projects/Project_De_STrooperij - Copy.png", live: "https://destrooperij.be/", github: "https://github.com/2TomL/De_STrooperij_FINAL" },
 		{ name: "KIM MARTINI PROJECT", description: "Artist website with SoundCloud integration, latest songs, an agenda and a sample mixer gadget.", image: "assets/projects/Project_KM - Copy.png", live: "http://www.djkimmartini.com", github: "https://github.com/2TomL/Kim_Martini" },
@@ -493,6 +494,8 @@ if (projectFrame) {
 	const projectGithub = document.querySelector("#project-github");
 	const projectVideo = document.querySelector("#project-video");
 	const projectDots = document.querySelector("#project-dots");
+	let activeProjectImageIndex = 0;
+	let projectImageRequest = 0;
 	let projectIndex = 0;
 
 	projects.forEach((project, index) => {
