@@ -1,21 +1,27 @@
 "use strict";
 
-import LiquidBackground from "https://cdn.jsdelivr.net/npm/threejs-components@0.0.27/build/backgrounds/liquid1.min.js";
+function initializeLiquidBackground() {
+	import("https://cdn.jsdelivr.net/npm/threejs-components@0.0.27/build/backgrounds/liquid1.min.js")
+		.then(({ default: LiquidBackground }) => {
+			const liquidCanvas = document.getElementById("liquid-canvas");
+			const liquidBackground = LiquidBackground(liquidCanvas);
+			liquidBackground.setRain(false);
+			liquidBackground.setRainTime(.02);
+			liquidCanvas.addEventListener("pointermove", (event) => event.stopPropagation());
+			liquidBackground.three.camera.position.set(0, 8, 8);
+			liquidBackground.three.camera.lookAt(0, 0, 0);
+			liquidBackground.three.updateWorldSize();
+			const fitLiquidPlane = () => {
+				liquidBackground.liquidPlane.setSize(liquidBackground.three.size);
+				liquidBackground.liquidPlane.scale.multiplyScalar(2.8);
+			};
+			fitLiquidPlane();
+			liquidBackground.three.onAfterResize = fitLiquidPlane;
+		})
+		.catch((error) => console.error("Could not load the liquid background.", error));
+}
 
-const liquidCanvas = document.getElementById("liquid-canvas");
-const liquidBackground = LiquidBackground(liquidCanvas);
-liquidBackground.setRain(false);
-liquidBackground.setRainTime(.02);
-liquidCanvas.addEventListener("pointermove", (event) => event.stopPropagation());
-liquidBackground.three.camera.position.set(0, 8, 8);
-liquidBackground.three.camera.lookAt(0, 0, 0);
-liquidBackground.three.updateWorldSize();
-const fitLiquidPlane = () => {
-	liquidBackground.liquidPlane.setSize(liquidBackground.three.size);
-	liquidBackground.liquidPlane.scale.multiplyScalar(2.8);
-};
-fitLiquidPlane();
-liquidBackground.three.onAfterResize = fitLiquidPlane;
+window.setTimeout(initializeLiquidBackground, 0);
 
 const cube = document.querySelector("#cube");
 let rotationX = -18;
@@ -29,6 +35,9 @@ let startRotationY = rotationY;
 let activeSection = null;
 let navAnimationTimer = null;
 let syncAboutPortraitAnimation = () => {};
+let syncSnakeGame = () => {};
+let initializeProjectGallery = () => {};
+let initializeDesignGallery = () => {};
 const mobileMenuToggle = document.querySelector("#mobile-menu-toggle");
 const mobileMenu = document.querySelector("#mobile-menu");
 const vinylButton = document.querySelector("#vinyl-button");
@@ -61,7 +70,7 @@ document.querySelector(".about-music-link")?.addEventListener("click", (event) =
 const aboutCanvas = document.querySelector("#about-canvas");
 if (aboutCanvas) {
 	const aboutContext = aboutCanvas.getContext("2d", { willReadFrequently: true });
-	const aboutImage = new Image();
+	const aboutImage = document.querySelector(".about-image-fallback");
 	const aboutPointer = { x: 0, y: 0, active: false };
 	let aboutStarted = false;
 	let aboutAnimationFrame = null;
@@ -121,9 +130,16 @@ if (aboutCanvas) {
 	}
 
 	syncAboutPortraitAnimation = () => {
-		if (activeSection === "about" && aboutStarted && aboutAnimationFrame === null) {
+		const shouldAnimate = activeSection === "about" && document.visibilityState === "visible";
+		if (shouldAnimate && !aboutImage.hasAttribute("src")) {
+			aboutImage.src = aboutImage.dataset.src;
+		}
+		if (shouldAnimate && aboutImage.complete && aboutImage.naturalWidth) {
+			aboutStarted = true;
+		}
+		if (shouldAnimate && aboutStarted && aboutAnimationFrame === null) {
 			aboutAnimationFrame = window.requestAnimationFrame(drawAboutPortrait);
-		} else if (activeSection !== "about" && aboutAnimationFrame !== null) {
+		} else if (!shouldAnimate && aboutAnimationFrame !== null) {
 			window.cancelAnimationFrame(aboutAnimationFrame);
 			aboutAnimationFrame = null;
 		}
@@ -143,7 +159,6 @@ if (aboutCanvas) {
 		aboutStarted = true;
 		syncAboutPortraitAnimation();
 	});
-	aboutImage.src = "assets/about-other.png";
 }
 
 document.querySelectorAll(".skill-badge").forEach((badge) => {
@@ -265,6 +280,10 @@ function openSection(sectionId) {
 		section.style.opacity = isActive ? "1" : "0";
 		section.style.visibility = isActive ? "visible" : "hidden";
 	});
+	syncAboutPortraitAnimation();
+	syncSnakeGame();
+	if (sectionId === "projects") initializeProjectGallery();
+	if (sectionId === "design") initializeDesignGallery();
 	document.querySelectorAll(".face").forEach((face) => {
 		face.classList.toggle("active", face.dataset.id === sectionId);
 	});
@@ -302,6 +321,7 @@ function playFaceAnimation(sectionId) {
 function closeSections() {
 	activeSection = null;
 	syncAboutPortraitAnimation();
+	syncSnakeGame();
 	window.clearTimeout(navAnimationTimer);
 	navAnimationTimer = null;
 	document.body.classList.remove("section-open");
@@ -339,7 +359,7 @@ if (snakeCanvas) {
 	let queuedDirection = direction;
 	let gameScore = 0;
 	let gameOver = false;
-	let gameLoop;
+	let gameLoop = null;
 
 	function placeFood() {
 		foodColorIndex = (foodColorIndex + 1) % foodColors.length;
@@ -380,10 +400,12 @@ if (snakeCanvas) {
 		snakeGameOver.classList.add("is-visible");
 		snakeGameOver.setAttribute("aria-hidden", "false");
 		window.clearTimeout(gameLoop);
+		gameLoop = null;
 	}
 
 	function tick() {
-		if (gameOver) return;
+		gameLoop = null;
+		if (gameOver || activeSection !== "game" || document.visibilityState !== "visible") return;
 		direction = queuedDirection;
 		const head = {
 			x: (snake[0].x + direction.x + gridSize) % gridSize,
@@ -408,6 +430,7 @@ if (snakeCanvas) {
 
 	function resetGame() {
 		window.clearTimeout(gameLoop);
+		gameLoop = null;
 		snake = [{ x: 10, y: 10 }, { x: 9, y: 10 }, { x: 8, y: 10 }];
 		direction = { x: 1, y: 0 };
 		queuedDirection = direction;
@@ -419,8 +442,18 @@ if (snakeCanvas) {
 		snakeGameOver.setAttribute("aria-hidden", "true");
 		placeFood();
 		drawGame();
-		gameLoop = window.setTimeout(tick, 125);
+		syncGameLoop();
 	}
+
+	function syncGameLoop() {
+		if (activeSection === "game" && document.visibilityState === "visible" && !gameOver) {
+			if (gameLoop === null) gameLoop = window.setTimeout(tick, 125);
+		} else {
+			window.clearTimeout(gameLoop);
+			gameLoop = null;
+		}
+	}
+	syncSnakeGame = syncGameLoop;
 
 	function setDirection(nextDirection) {
 		if (nextDirection.x === -direction.x && nextDirection.y === -direction.y) return;
@@ -474,6 +507,7 @@ if (projectFrame) {
 		{ name: "KIM MARTINI PROJECT", description: "Artist website with SoundCloud integration, latest songs, an agenda and a sample mixer gadget.", image: "assets/projects/Project_KM - Copy.png", live: "http://www.djkimmartini.com", github: "https://github.com/2TomL/Kim_Martini" },
 		{ name: "DJ SWORDZ", description: "Artist website with projects, an updatable agenda backend, YouTube section and mobile scratch sample mixer gadget.", image: "assets/projects/DJ_Swordz.png", live: "https://2toml.github.io/DJ_Swordz/", github: "https://github.com/2TomL/DJ_Swordz" },
 		{ name: "VINYL WEBSHOP", description: "Online shop for the best vinyl in Brussels, with an admin backend for product management and automated order and shipping tools.", image: "assets/projects/docvin - Copy.png", live: "https://2toml.github.io/Recordshop_Showcase_frontend/", github: "https://github.com/2TomL/doctorvinyl-Final" },
+		{ name: "ARMMECH", description: "School project programming with AI course", image: "assets/projects/armmech_setup_foto.png", live: "https://2toml.github.io/ArmMech-and-Vinyl-press/", github: "#", live2: "https://2toml.github.io/ArmMech-and-Vinyl-press/press.html" },
 		{ name: "TIFFANY NAUTS", description: "Clinical Psychologist.", image: "assets/projects/Project_psy - Copy.png", live: "https://2toml.github.io/Psycho_Tiff/", github: "https://github.com/2TomL/Psycho_Tiff" },
 		{ name: "MIKEY'S MAGIC MIXER", description: "DJ set generator. Upload tracks, generate setlist, download list & mix.", image: "assets/projects/Project_MMMt - Copy.png", live: "#", github: "https://github.com/2TomL/Mikey-s_Magic_Mixer-tool", video: "assets/videos/Desktop 2025.08.26 - 20.32.04.03.mp4" },
 		{ name: "RUBIK'S CUBE", description: "3D rubik's cube for desktop & mobile", image: "assets/projects/RK_Game.png", backgroundSize: "90%", live: "https://2toml.github.io/RUBIKSCUBE_TL/", github: "https://github.com/2TomL/RUBIKSCUBE_TL" },
@@ -492,11 +526,12 @@ if (projectFrame) {
 	const projectCount = document.querySelector("#project-count");
 	const projectLive = document.querySelector("#project-live");
 	const projectGithub = document.querySelector("#project-github");
+	const projectLive2 = document.querySelector("#project-live2");
 	const projectVideo = document.querySelector("#project-video");
 	const projectDots = document.querySelector("#project-dots");
+	let projectIndex = 0;
 	let activeProjectImageIndex = 0;
 	let projectImageRequest = 0;
-	let projectIndex = 0;
 
 	projects.forEach((project, index) => {
 		const dot = document.createElement("button");
@@ -534,6 +569,8 @@ if (projectFrame) {
 		projectGithub.style.display = project.github === "#" ? "none" : "grid";
 		projectLive.href = project.live;
 		projectLive.style.display = project.live === "#" ? "none" : "grid";
+		projectLive2.href = project.live2 || "#";
+		projectLive2.style.display = project.live2 ? "grid" : "none";
 		projectVideo.href = project.video || "#";
 		projectVideo.style.display = project.video ? "grid" : "none";
 		projectDots.querySelectorAll(".project-dot").forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === projectIndex));
@@ -559,7 +596,12 @@ if (projectFrame) {
 	projectFrame.addEventListener("pointercancel", () => {
 		projectSwipeStart = null;
 	});
-	showProject(0);
+	let projectGalleryInitialized = false;
+	initializeProjectGallery = () => {
+		if (projectGalleryInitialized) return;
+		projectGalleryInitialized = true;
+		showProject(0);
+	};
 }
 
 const designFrame = document.querySelector("#design-frame");
@@ -639,6 +681,12 @@ if (designFrame) {
 		designMainCount.textContent = `${String(activeProject + 1).padStart(2, "0")} / ${String(designProjects.length).padStart(2, "0")}`;
 		designProjectDots.querySelectorAll(".project-dot").forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === activeProject));
 	}
+	let designGalleryInitialized = false;
+	initializeDesignGallery = () => {
+		if (designGalleryInitialized) return;
+		designGalleryInitialized = true;
+		showProjectPreview(0);
+	};
 
 	document.querySelector("#design-project-prev").addEventListener("click", () => showProjectPreview(activeProject - 1));
 	document.querySelector("#design-project-next").addEventListener("click", () => showProjectPreview(activeProject + 1));
@@ -668,8 +716,6 @@ if (designFrame) {
 		}
 		openDesignProject(activeProject);
 	});
-	showProjectPreview(0);
-
 	function renderDots(project) {
 		designDots.innerHTML = "";
 		project.images.forEach((image, index) => {
@@ -714,5 +760,10 @@ if (designFrame) {
 		if (event.key === "Escape" && designLightbox.classList.contains("is-open")) closeDesignLightbox();
 	});
 }
+
+document.addEventListener("visibilitychange", () => {
+	syncAboutPortraitAnimation();
+	syncSnakeGame();
+});
 
 updateCube();

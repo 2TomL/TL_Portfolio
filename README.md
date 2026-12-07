@@ -19,21 +19,11 @@ Created and designed by Tom Lamers.
 
 ## Requirements
 
-- A modern browser with JavaScript modules, Canvas, CSS animations, and WebGL support.
+- A modern browser with JavaScript dynamic imports, Canvas, CSS animations, and WebGL support.
 - A local or hosted HTTP server. Opening `index.html` directly as a `file://` URL may prevent the JavaScript module and external integrations from loading correctly.
 - An internet connection for the hosted liquid-background library, SoundCloud player, and Formspree form.
 
 There is no build step, package installation, or local backend.
-
-## Run locally
-
-### VS Code Live Server
-
-Open the project folder in VS Code and start the Live Server extension from `index.html`. The workspace settings configure port `5502`.
-
-Alternatively, use any static server that serves `.js` files with a JavaScript MIME type, then open the local URL it provides.
-
-## Using the portfolio
 
 ### Desktop
 

@@ -335,11 +335,13 @@ body::before {
 .about-image-fallback { display: none; width: 100%; height: 100%; object-fit: cover; }
 .about-skills { position: relative; z-index: 2; display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 1rem 1.15rem; margin-top: 2.5rem; }
 .skill-badge { position: relative; display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid rgba(255, 32, 32, .55); background: linear-gradient(145deg, rgba(72, 8, 8, .98), rgba(12, 2, 2, .98)); box-shadow: inset 0 0 12px rgba(255, 0, 0, .1), 0 5px 0 rgba(73, 0, 0, .72), 0 8px 14px rgba(0, 0, 0, .38); transform-style: preserve-3d; animation: skill-glow 5s ease-in-out infinite; transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease; }
+#about-section:not(.active) .skill-badge { animation-play-state: paused; }
 .skill-badge::before, .skill-badge::after { content: ""; position: absolute; display: block; pointer-events: none; background: linear-gradient(135deg, rgba(120, 10, 10, .9), rgba(18, 2, 2, .96)); border: 1px solid rgba(255, 35, 35, .5); box-shadow: inset 0 0 8px rgba(255, 0, 0, .12); }
 .skill-badge::before { top: -5px; left: 0; width: calc(100% + 5px); height: 5px; clip-path: polygon(5px 0, 100% 0, calc(100% - 5px) 100%, 0 100%); }
 .skill-badge::after { top: -5px; right: -5px; width: 5px; height: calc(100% + 5px); clip-path: polygon(0 5px, 0 100%, 100% calc(100% - 5px), 100% 0); }
 .skill-badge:hover, .skill-badge:focus-within { z-index: 20; border-color: #ff2020; box-shadow: inset 0 0 18px rgba(255, 0, 0, .14), 0 6px 0 rgba(73, 0, 0, .72), 0 0 18px rgba(255, 0, 0, .22); transform: translateY(-3px); }
 .skill-badge img { display: block; width: 25px; height: 25px; object-fit: contain; }
+.skill-badge[data-skill="MySQL"] img { filter: drop-shadow(0 0 3px rgba(255, 255, 255, .85)) drop-shadow(0 0 6px rgba(0, 160, 255, .75)); }
 .skill-label { position: absolute; bottom: calc(100% + .65rem); left: 50%; padding: .4rem .55rem; border: 1px solid rgba(255, 32, 32, .5); background: #080303; color: #fff; font-size: .62rem; letter-spacing: 1px; line-height: 1; white-space: nowrap; opacity: 0; visibility: hidden; transform: translate(-50%, .35rem); transition: opacity .2s ease, transform .2s ease, visibility .2s ease; pointer-events: none; z-index: 4; }
 .skill-badge:hover .skill-label, .skill-badge:hover img + .skill-label, .skill-badge:focus-within .skill-label, .skill-badge.is-label-open .skill-label { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
 
@@ -347,7 +349,7 @@ body::before {
 	0%, 100% { box-shadow: inset 0 0 12px rgba(255, 0, 0, .1), 0 5px 0 rgba(73, 0, 0, .72), 0 8px 14px rgba(0, 0, 0, .38); }
 	50% { box-shadow: inset 0 0 16px rgba(255, 0, 0, .16), 0 5px 0 rgba(73, 0, 0, .72), 0 0 18px rgba(255, 0, 0, .16); }
 }
-.skill-badge:nth-child(2) { margin-left: 8px; margin-top: 12px; }
+.skill-badge:nth-child(2) { margin-left: 8px; margin-top: 0; }
 .skill-badge:nth-child(3) { margin-left: 2px; margin-top: -8px; }
 .skill-badge:nth-child(4) { margin-left: 10px; margin-top: 7px; }
 .skill-badge:nth-child(5) { margin-left: 4px; margin-top: -12px; }
